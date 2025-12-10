@@ -14,16 +14,15 @@ export default function HomeScreen() {
   const liveStreamRef = useRef<any>(null);
   const [isStreaming, setIsStreaming] = useState(false);
 
-  const RTMP_URL = RTMP_CONFIG.getRtmpUrl();
-  const STREAM_KEY = RTMP_CONFIG.STREAM_KEY;
+  const RTMP_URL = RTMP_CONFIG.getLibRtmpUrl();
+  const STREAM_KEY = RTMP_CONFIG.getLibStreamKey();
 
   const handleStartStreaming = async () => {
     if (liveStreamRef.current) {
       try {
         console.log("[스트리밍 시작 시도]", {
-          url: RTMP_URL,
-          key: STREAM_KEY,
-          timestamp: new Date().toISOString(),
+          serverUrl: RTMP_URL,
+          streamKey: STREAM_KEY,
         });
 
         await liveStreamRef.current.startStreaming(STREAM_KEY, RTMP_URL);
@@ -82,9 +81,16 @@ export default function HomeScreen() {
             url: RTMP_URL,
             timestamp: new Date().toISOString(),
           });
+          setIsStreaming(false);
+          Alert.alert("연결 실패", `RTMP 연결 실패 (코드: ${code})`);
         }}
         onDisconnect={() => {
-          console.log("[연결 끊김]", { timestamp: new Date().toISOString() });
+          console.log("[연결 끊김]", {
+            timestamp: new Date().toISOString(),
+            wasStreaming: isStreaming,
+          });
+          setIsStreaming(false);
+          Alert.alert("연결 끊김", "RTMP 서버 연결이 끊어졌습니다.");
         }}
       />
 
