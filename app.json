@@ -13,7 +13,6 @@
       "bundleIdentifier": "com.yourname.mystreamapp",
       "infoPlist": {
         "NSCameraUsageDescription": "스트리밍을 위해 카메라 권한이 필요합니다.",
-
         "NSMicrophoneUsageDescription": "스트리밍을 위해 마이크 권한이 필요합니다."
       }
     },
@@ -25,7 +24,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.yourname.mystreamapp"
     },
     "web": {
       "output": "single",

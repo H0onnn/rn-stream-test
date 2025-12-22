@@ -14,8 +14,8 @@ export default function HomeScreen() {
   const liveStreamRef = useRef<any>(null);
   const [isStreaming, setIsStreaming] = useState(false);
 
-  const RTMP_URL = RTMP_CONFIG.getLibRtmpUrl();
-  const STREAM_KEY = RTMP_CONFIG.getLibStreamKey();
+  const RTMP_URL = RTMP_CONFIG.getRtmpUrl();
+  const STREAM_KEY = RTMP_CONFIG.getStreamKey();
 
   const handleStartStreaming = async () => {
     if (liveStreamRef.current) {
